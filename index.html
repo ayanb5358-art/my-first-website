@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Matrix Fitness Studio | Premium Gym Experience</title>
+    <link href="https://fonts.googleapis.com/css2?family=Oswald:wght@500;700&family=Roboto:wght@400;500&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Roboto', sans-serif; scroll-behavior: smooth; }
+        h1, h2, h3 { font-family: 'Oswald', sans-serif; text-transform: uppercase; }
+        body { background: #0a0a0a; color: #fff; }
+        
+        /* Navigation */
+        nav { background: rgba(10, 10, 10, 0.95); position: fixed; top: 0; left: 0; width: 100%; padding: 20px 10%; display: flex; justify-content: space-between; align-items: center; z-index: 1000; box-shadow: 0 2px 10px rgba(0,0,0,0.5); }
+        .logo { font-size: 1.8rem; font-weight: 700; color: #ff3e3e; }
+        .nav-m { display: flex; gap: 20px; }
+        .nav-m a { color: #fff; text-decoration: none; font-weight: 500; transition: 0.3s; }
+        .nav-m a:hover { color: #ff3e3e; }
+        
+        /* Hero Section */
+        header { background: linear-gradient(rgba(0,0,0,0.75), rgba(0,0,0,0.75)), url('https://images.unsplash.com/photo-1517838277536-f5f99be501cd?q=80&w=1200') no-repeat center center/cover; height: 100vh; display: flex; flex-direction: column; justify-content: center; padding: 0 10%; }
+        .hero-text h1 { font-size: 4.5rem; line-height: 1.1; margin-bottom: 20px; }
+        .hero-text span { color: #ff3e3e; }
+        .hero-text p { font-size: 1.2rem; color: #ccc; margin-bottom: 30px; max-width: 600px; }
+        .btn { background: #ff3e3e; color: #fff; padding: 12px 30px; text-decoration: none; font-weight: bold; border-radius: 4px; transition: 0.3s; display: inline-block; }
+        .btn:hover { background: #cc3333; }
+
+        /* General Section Layout */
+        section { padding: 100px 10%; }
+        .section-title { text-align: center; font-size: 2.5rem; margin-bottom: 50px; position: relative; }
+        .section-title span { color: #ff3e3e; }
+
+        /* Features */
+        .features { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 30px; background: #111; }
+        .feat-box { background: #1a1a1a; padding: 40px 30px; text-align: center; border-bottom: 4px solid transparent; transition: 0.3s; border-radius: 8px; }
+        .feat-box:hover { border-color: #ff3e3e; transform: translateY(-5px); }
+        .feat-box i { font-size: 3rem; color: #ff3e3e; margin-bottom: 20px; }
+        .feat-box h3 { margin-bottom: 15px; font-size: 1.4rem; }
+        .feat-box p { color: #aaa; font-size: 0.95rem; }
+/* PRICING PLANS */
+        .pricing { background: #0a0a0a; width: 100%; }
+        .price-grid { display: flex; flex-wrap: wrap; justify-content: center; gap: 30px; width: 100%; }
+        
+        /* Normal state (Bina cursor ke) */
+        .price-card { 
+            background: #111; 
+            padding: 40px 30px; 
+            text-align: center; 
+            border-radius: 8px; 
+            border: 1px solid #222; 
+            flex: 1; 
+            min-width: 280px; 
+            max-width: 380px; 
+            box-sizing: border-box; 
+            transition: all 0.4s ease; /* Animation smooth karne ke liye */
+        }
+        
+        /* Hover Effect (Jab cursor box par jaye) */
+        .price-card:hover { 
+            transform: translateY(-10px); /* Box upar ubhar jayega */
+            border-color: #ff3e3e; /* Border red ho jayega */
+            box-shadow: 0 10px 25px rgba(255, 62, 62, 0.3); /* Neon light glow effect */
+            background: #161616;
+        }
+
+        .price-card h3 { font-size: 1.6rem; margin-bottom: 15px; color: #fff; }
+        .price-card .cost { font-size: 2.5rem; color: #ff3e3e; font-weight: bold; margin-bottom: 20px; }
+        .price-card ul { list-style: none; margin-bottom: 30px; color: #bbb; padding: 0; }
+        .price-card ul li { margin-bottom: 10px; font-size: 1rem; }
+
+        /* LOCATION & MAP */
+        .location { background: #111; display: flex; flex-direction: column; align-items: center; }
+        .info-wrap { text-align: center; margin-bottom: 30px; font-size: 1.1rem; color: #ccc; }
+        .info-wrap i { color: #ff3e3e; margin-right: 8px; }
+        .map-container { width: 100%; max-width: 800px; height: 350px; border-radius: 8px; overflow: hidden; border: 2px solid #222; }
+
+        footer { text-align: center; padding: 30px; background: #050505; color: #666; font-size: 0.9rem; border-top: 1px solid #111; }
+
+        @media(max-width: 768px) {
+            .hero-text h1 { font-size: 2.8rem; }
+            nav { padding: 20px 5%; }
+            .nav-m { display: none; } /* Mobile simplicity */
+            section { padding: 60px 5%; }
+            .price-card.active { transform: none; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- NAV BAR -->
+    <nav>
+        <div class="logo">MATRIX FITNESS</div>
+        <div class="nav-m">
+            <a href="#home">Home</a>
+            <a href="#services">Services</a>
+            <a href="#pricing">Plans</a>
+            <a href="#location">Location</a>
+        </div>
+    </nav>
+
+    <!-- HERO SECTION -->
+    <header id="home">
+        <div class="hero-text">
+            <h1>No Pain, <br>No <span>Gain.</span></h1>
+            <p>Build your ultimate physique at Karachi's premium fitness hub with certified trainers, imported heavy machinery, and customized workout systems.</p>
+            <a href="#pricing" class="btn">View Packages</a>
+        </div>
+    </header>
+
+    <!-- SERVICES SECTION -->
+    <section class="features" id="services">
+        <div class="feat-box">
+            <i class="fas fa-dumbbell"></i>
+            <h3>Strength Training</h3>
+            <p>Premium heavy-duty machines and free weights optimized for structural muscle development.</p>
+        </div>
+        <div class="feat-box">
+            <i class="fas fa-heartbeat"></i>
+            <h3>Cardio Frameworks</h3>
+            <p>High-end endurance tracking setups designed for metabolic pacing and rapid fat loss.</p>
+        </div>
+        <div class="feat-box">
+            <i class="fas fa-user-ninja"></i>
+            <h3>Certified Coaches</h3>
+            <p>One-on-one professional guidance tailored directly to your fitness level and physical health.</p>
+        </div>
+    </section>
+<!-- PRICING SECTION -->
+    <section class="pricing" id="pricing">
+        <h2 class="section-title">Membership <span>Packages</span></h2>
+        <div class="price-grid">
+            <div class="price-card">
+                <h3>Monthly Basic</h3>
+                <div class="cost">PKR 4,000</div>
+                <ul>
+                    <li>Gym Access (Off-Peak Hours)</li>
+                    <li>Free Locker Room Access</li>
+                    <li>General Trainer Support</li>
+                </ul>
+                <a href="#" class="btn">Select Plan</a>
+            </div>
+            <div class="price-card active">
+                <h3>Premium VIP</h3>
+                <div class="cost">PKR 7,500</div>
+                <ul>
+                    <li>24/7 Full Gym Access</li>
+                    <li>Personalized Diet Architecture</li>
+                    <li>1-on-1 Dedicated Coach</li>
+                    <li>Steam Room Access</li>
+                </ul>
+                <a href="#" class="btn">Select Plan</a>
+            </div>
+        </div>
+    </section>
+    
+    </section>
+
+    <!-- LOCATION SECTION -->
+    <section class="location" id="location">
+        <h2 class="section-title">Our <span>Location</span></h2>
+        <div class="info-wrap">
+            <p><i class="fas fa-map-marker-alt"></i> Plot 24-C, Shahrah-e-Faisal, Block 6, PECHS, Karachi, Pakistan</p>
+            <p style="margin-top: 10px;"><i class="fas fa-clock"></i> Timings: 6:00 AM - 11:00 PM (Sunday Closed)</p>
+        </div>
+        
+        <!-- Live Google Map Placeholder -->
+        <div class="map-container">
+            <iframe src="https://www.google.com/maps/embed?pb=!11m18!1m12!1m3!1d3620.009384462235!2d67.0681123!3d24.8635677!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3eb33eed4893708f%3A0x6a2c35817d23d906!2sShahrah-e-Faisal%2C%20Karachi!5e0!3m2!1sen!2spk!4v1700000000000!5m2!1sen!2spk" width="100%" height="100%" style="border:0;" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+        </div>
+    </section>
+
+    <footer>
+        <p>&copy; 2026 Matrix Fitness Studio. Frontend Interface Optimized by a Professional.</p>
+    </footer>
+
+</body>
+</html>
